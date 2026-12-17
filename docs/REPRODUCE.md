@@ -3,18 +3,19 @@
 ## Release scope
 
 The method and CPU checks are self-contained. Dataset runs additionally install
-the pinned GRAM backend and restore the dataset asset archives. The four archives are available under the `assets-v1` GitHub release tag:
+the pinned GRAM backend and restore the dataset asset archives. Replace
+`OWNER/REPO` with the GitHub repository hosting the `assets-v1` release.
 
 ```bash
 python scripts/install_gram_backend.py
-python scripts/fetch_assets.py --repository kkindecember/JACE-Rec --domain toys
+python scripts/fetch_assets.py --repository OWNER/REPO --domain toys
 ```
 
 Use `--domain all` for all four datasets. Archives are distributed as 64 MiB
 parts, which the script downloads, verifies and joins automatically. A failed
 download resumes from cached parts on the next invocation. Each archive includes all three seeds,
 precomputed Qwen vectors, split definitions and the inputs for upstream/gate
-retraining. For archives already on disk, replace `--repository kkindecember/JACE-Rec`
+retraining. For archives already on disk, replace `--repository OWNER/REPO`
 with `--from /path/to/release-assets`. T5 files are downloaded directly from the
 pinned Hugging Face revision; `--t5-source /path/to/t5-small` supports an offline
 copy. Downloads and extraction verify SHA256 and do not replace different

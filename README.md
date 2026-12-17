@@ -45,20 +45,20 @@ not a reproduction of the paper's dataset results.
 
 ## Dataset evaluation
 
-Install the pinned backend, then restore the Toys assets from the GitHub
-repository hosting the `assets-v1` release:
+Install the pinned backend and restore the Toys assets. Replace `OWNER/REPO`
+with the GitHub owner and repository name shown on the `assets-v1` release page.
 
 ```bash
 python scripts/install_gram_backend.py
-python scripts/fetch_assets.py --repository kkindecember/JACE-Rec --domain toys
+python scripts/fetch_assets.py --repository OWNER/REPO --domain toys
 python scripts/jace.py --config configs/current-toys-2023.json verify-assets --full
 python scripts/verify_data.py --config configs/current-toys-2023.json
 python scripts/jace.py --config configs/current-toys-2023.json evaluate \
   --methods A6 --output runs/toys-2023-test --device auto
 ```
 
-Replace `kkindecember/JACE-Rec` with the repository containing the release. For
-locally downloaded archives, use `--from /path/to/release-assets` instead.
+For local archives, replace `--repository OWNER/REPO` with
+`--from /path/to/release-assets`.
 See [reproduction instructions](docs/REPRODUCE.md) for gate retraining,
 upstream training and item encoding.
 
